@@ -95,6 +95,10 @@ class UserController extends Controller
             'tax_id' => 'nullable|string|max:50',
             'company_name' => 'nullable|string|max:255',
             'line_id' => 'nullable|string|max:255',
+            'id_card' => 'nullable|string|max:50',
+            'position' => 'nullable|string|max:255',
+            'base_salary' => 'nullable|numeric|min:0',
+            'start_date' => 'nullable|date',
         ]);
 
         if ($request->hasFile('image')) {
@@ -203,6 +207,10 @@ class UserController extends Controller
             'tax_id' => 'nullable|string|max:50',
             'company_name' => 'nullable|string|max:255',
             'line_id' => 'nullable|string|max:255',
+            'id_card' => 'nullable|string|max:50',
+            'position' => 'nullable|string|max:255',
+            'base_salary' => 'nullable|numeric|min:0',
+            'start_date' => 'nullable|date',
         ]);
 
         if ($request->hasFile('image')) {

@@ -43,6 +43,8 @@ import { EditAppointment } from './pages/admin/EditAppointment';
 import { TechnicianJobs } from './pages/technician/TechnicianJobs';
 import { Profile } from './pages/Profile';
 import { LandingPage } from './pages/LandingPage';
+import { SalaryList } from './pages/admin/SalaryList';
+import { PrintSalary } from './pages/PrintSalary';
 
 function App() {
   const { user, login } = useAuthStore();
@@ -259,6 +261,7 @@ function App() {
       'technician',
       'profile',
       'attendance',
+      'salary',
     ]);
     if (allow.has(seg)) return <Navigate to={`/admin${location.pathname}`} replace />;
     return <Navigate to="/" replace />;
@@ -377,8 +380,12 @@ function App() {
             role === 'technician' || role === 'admin' ? <TechnicianJobs /> : <Navigate to="/admin" replace />
           } />
           <Route path="profile" element={<Profile />} />
+          <Route path="salary" element={
+            role === 'admin' ? <SalaryList /> : <Navigate to="/admin" replace />
+          } />
         </Route>
         <Route path="/print/order/:id" element={<PrintOrder />} />
+        <Route path="/print/salary" element={<PrintSalary />} />
         <Route path="/:seg/*" element={<MaybeLegacyRedirect />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

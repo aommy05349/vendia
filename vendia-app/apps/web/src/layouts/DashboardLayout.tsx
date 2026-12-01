@@ -49,10 +49,12 @@ export const DashboardLayout = () => {
     return `${apiOrigin}/storage${normalizedPath}`;
   };
 
-  // Close sidebar on route change (mobile)
+  // Close sidebar on route change (mobile only - keep open on tablet/desktop)
   useEffect(() => {
-    setShowMobileSidebar(false);
     setShowProfileMenu(false);
+    if (window.innerWidth < 768) {
+      setShowMobileSidebar(false);
+    }
   }, [location]);
 
   useEffect(() => {
@@ -60,7 +62,7 @@ export const DashboardLayout = () => {
     const group =
       path.startsWith('/dashboard')
         ? 'dashboard'
-        : path.startsWith('/users') || path.startsWith('/teams') || path.startsWith('/customers')
+        : path.startsWith('/users') || path.startsWith('/teams') || path.startsWith('/customers') || path.startsWith('/salary')
           ? 'user'
           : path.startsWith('/products') || path.startsWith('/categories') || path.startsWith('/units') || path.startsWith('/brands')
             ? 'product'
@@ -122,6 +124,7 @@ export const DashboardLayout = () => {
     if (path === '/technician') return t('common.attendance');
     if (path.startsWith('/technician/jobs')) return t('common.my_jobs');
     if (path.startsWith('/users')) return t('common.users');
+    if (path.startsWith('/salary')) return 'เงินเดือน';
     if (path.startsWith('/categories')) return t('common.categories');
     if (path.startsWith('/products')) return t('common.products');
     if (path.startsWith('/brands')) return t('common.brands');
@@ -146,7 +149,7 @@ export const DashboardLayout = () => {
   return (
     <div className="admin-layout d-flex flex-column min-vh-100">
       {/* Mobile Header */}
-      <header className="d-lg-none bg-white border-bottom p-3 d-flex justify-content-between align-items-center sticky-top shadow-sm">
+      <header className="d-md-none bg-white border-bottom p-3 d-flex justify-content-between align-items-center sticky-top shadow-sm">
         <div className="d-flex align-items-center gap-2 flex-grow-1" style={{ minWidth: 0 }}>
           {shop?.logo_path && (
             <img 
@@ -231,7 +234,7 @@ export const DashboardLayout = () => {
         {/* Mobile Backdrop */}
         {showMobileSidebar && (
           <div 
-            className="d-lg-none position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
+            className="d-md-none position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
             onClick={() => setShowMobileSidebar(false)}
             style={{ backdropFilter: 'blur(2px)', zIndex: 1040 }}
           />
@@ -239,15 +242,15 @@ export const DashboardLayout = () => {
 
         {/* Sidebar */}
         <aside 
-          className={`admin-sidebar bg-light border-end p-3 d-flex flex-column overflow-hidden ${showMobileSidebar ? 'position-fixed top-0 start-0 h-100 shadow' : 'd-none d-lg-flex position-sticky top-0 vh-100'}`} 
+          className={`admin-sidebar bg-light border-end p-3 d-flex flex-column overflow-hidden ${showMobileSidebar ? 'position-fixed top-0 start-0 h-100 shadow' : 'd-none d-md-flex position-sticky top-0 vh-100'}`} 
           style={{ transition: 'transform 0.3s ease-in-out', zIndex: showMobileSidebar ? 1050 : 1 }}
         >
           {/* Mobile Close Button */}
-          <div className="d-lg-none d-flex justify-content-end mb-3">
+          <div className="d-md-none d-flex justify-content-end mb-3">
             <button className="btn-close" onClick={() => setShowMobileSidebar(false)} aria-label="Close"></button>
           </div>
 
-          <div className="mb-4 text-center d-none d-lg-block">
+          <div className="mb-4 text-center d-none d-md-block">
             {shop?.logo_path && (
               <img 
                 src={getStorageUrl(shop.logo_path)}
@@ -400,6 +403,7 @@ export const DashboardLayout = () => {
                     <Link to={`${adminBase}/users`} className={`nav-link border rounded text-dark w-100 ${routePath.startsWith('/users') ? 'bg-primary text-white border-primary' : 'bg-white'}`}>👥 {t('common.users')}</Link>
                     <Link to={`${adminBase}/teams`} className={`nav-link border rounded text-dark w-100 ${routePath.startsWith('/teams') ? 'bg-primary text-white border-primary' : 'bg-white'}`}>👨‍🔧 {t('common.teams', 'Teams')}</Link>
                     <Link to={`${adminBase}/customers`} className={`nav-link border rounded text-dark w-100 ${routePath.startsWith('/customers') ? 'bg-primary text-white border-primary' : 'bg-white'}`}>👥 {t('common.customers')}</Link>
+                    <Link to={`${adminBase}/salary`} className={`nav-link border rounded text-dark w-100 ${routePath.startsWith('/salary') ? 'bg-primary text-white border-primary' : 'bg-white'}`}>💼 เงินเดือน</Link>
                   </div>
 
                   <button
@@ -443,7 +447,7 @@ export const DashboardLayout = () => {
 
         {/* Main Content */}
         <main className="flex-grow-1 overflow-hidden bg-white w-100 d-flex flex-column">
-          <div className="border-bottom bg-white d-none d-lg-flex align-items-center justify-content-between px-4 py-3 position-sticky top-0" style={{ zIndex: 5 }}>
+          <div className="border-bottom bg-white d-none d-md-flex align-items-center justify-content-between px-4 py-3 position-sticky top-0" style={{ zIndex: 5 }}>
             <div>
               <h1 className="h5 mb-0">{getPageTitle()}</h1>
             </div>

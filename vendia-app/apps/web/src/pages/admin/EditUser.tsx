@@ -16,6 +16,10 @@ export const EditUser = () => {
     password: '',
     role: 'staff',
     image: null as File | null,
+    id_card: '',
+    position: '',
+    base_salary: '',
+    start_date: '',
   });
   const [preview, setPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -38,6 +42,10 @@ export const EditUser = () => {
         password: '', // Don't populate password
         role: user.role,
         image: null,
+        id_card: user.id_card || '',
+        position: user.position || '',
+        base_salary: user.base_salary != null ? String(user.base_salary) : '',
+        start_date: user.start_date ? String(user.start_date).slice(0, 10) : '',
       });
       if (user.image_url) {
         setPreview(user.image_url);
@@ -242,6 +250,25 @@ export const EditUser = () => {
             <option value="admin">{t('users.roles.admin')}</option>
             <option value="technician">{t('users.roles.technician')}</option>
           </select>
+        </div>
+
+        <div className="mb-3">
+          <label className="form-label fw-bold">ตำแหน่ง</label>
+          <input type="text" name="position" className="form-control" value={formData.position} onChange={handleChange} />
+        </div>
+        <div className="row g-3">
+          <div className="col-md-6">
+            <label className="form-label fw-bold">เลขประจำตัวประชาชน</label>
+            <input type="text" name="id_card" className="form-control" value={formData.id_card} onChange={handleChange} />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label fw-bold">เงินเดือนพื้นฐาน (บาท)</label>
+            <input type="number" min="0" name="base_salary" className="form-control" value={formData.base_salary} onChange={handleChange} />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label fw-bold">วันที่เริ่มทำงาน</label>
+            <input type="date" name="start_date" className="form-control" value={formData.start_date} onChange={handleChange} />
+          </div>
         </div>
 
         <div className="d-grid gap-2">

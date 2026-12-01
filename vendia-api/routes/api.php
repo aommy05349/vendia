@@ -14,6 +14,7 @@ use App\Http\Controllers\CustomerLocationController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\OrderPaymentController;
+use App\Http\Controllers\SalaryController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
@@ -81,4 +82,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/teams/technicians', [TeamController::class, 'technicians']);
     Route::get('/teams/daily-assignments', [TeamController::class, 'dailyAssignments']);
     Route::apiResource('teams', TeamController::class);
+
+    // Salary
+    Route::get('/salary/employees', [SalaryController::class, 'employees']);
+    Route::apiResource('salary', SalaryController::class);
 });

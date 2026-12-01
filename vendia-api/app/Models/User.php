@@ -32,6 +32,10 @@ class User extends Authenticatable
         'tax_id',
         'company_name',
         'line_id',
+        'id_card',
+        'position',
+        'base_salary',
+        'start_date',
     ];
 
     /**
@@ -54,6 +58,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'base_salary' => 'decimal:2',
+            'start_date' => 'date',
         ];
     }
 
@@ -74,5 +80,10 @@ class User extends Authenticatable
         return $this->belongsToMany(Appointment::class, 'appointment_assignees')
                     ->withPivot('is_lead')
                     ->withTimestamps();
+    }
+
+    public function salaryRecords()
+    {
+        return $this->hasMany(SalaryRecord::class);
     }
 }
